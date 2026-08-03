@@ -130,7 +130,7 @@ Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân củ
 - **Câu 5 — lọc metadata:** `customer_role=seller` giúp thu hẹp về đúng 5 tài liệu người bán; nhưng trong nhóm đó, chunk nhỏ vẫn để điều khoản "quyền/nghĩa vụ Nhà Bán" vượt lên trên "hồ sơ pháp lý". Cho thấy lọc metadata cần đi kèm chunk đủ ngữ cảnh mới trúng top-1.
 
 **Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> *(Điền sau buổi demo — gợi ý: so với `HeadingChunker` của Trương Công Cường (10/10, 4/5 rank-1) trên cùng bộ câu hỏi, chiến lược chunk nhỏ của tôi định vị kém hơn ở câu 1/câu 5; rút ra khi nào nên ưu tiên chunk lớn giữ ngữ cảnh.)*
+> Điều rõ nhất khi so cùng bộ tài liệu và cùng embedder: **ranh giới chunk trùng ranh giới ngữ nghĩa quan trọng hơn kích thước chunk**. Chiến lược `HeadingChunker` của Trương Công Cường (135 chunk) đạt 10/10 với 4/5 rank-1, trong khi chiến lược chunk nhỏ 250/30 của tôi (374 chunk) chỉ 2/5 trúng top-1 — vì cắt 250 ký tự làm đứt bảng thời hạn đổi trả (câu 1) và tách danh mục hồ sơ pháp lý (câu 5), khiến chunk "gần đúng" chiếm mất top-1. Bài học cho bản thân: chunk nhỏ chỉ lợi khi câu trả lời gói gọn trong một ý; với văn bản chính sách có bảng/điều khoản dài, nên ưu tiên chiến lược khai thác cấu trúc (heading/recursive) để giữ trọn ngữ cảnh. Tôi cũng học được từ nhóm rằng **không có chiến lược thắng tuyệt đối** — Heading mạnh ở câu 1/3/4/5 nhưng lại yếu ở câu 2 (chỉ rank-3), nơi FixedSize-500 đều đặn hơn.
 
 ---
 
