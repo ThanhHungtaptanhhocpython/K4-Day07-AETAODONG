@@ -53,6 +53,9 @@ Giải thích cách tiếp cận của bạn khi lập trình (implement) các p
 **`RecursiveChunker.chunk` / `_split`** — hướng tiếp cận:
 > `_split` thử lần lượt từng separator theo thứ tự ưu tiên (`\n\n` → `\n` → `. ` → ` ` → `""`). Với mỗi đoạn: nếu đã ≤ `chunk_size` thì giữ nguyên (base case); nếu vẫn quá dài thì cắt theo separator hiện tại rồi **đệ quy** trên các separator còn lại. Base case cuối: hết separator (`""`) thì cắt cứng theo `chunk_size`.
 
+**Chiến lược Giai đoạn 2 (nhóm phân công — Thành viên 5)** — hướng tiếp cận:
+> Dùng `FixedSizeChunker(chunk_size=250, overlap=30)` (đã có sẵn) làm chiến lược **chunk cỡ nhỏ** để thí nghiệm trade-off. Không viết chunker mới; chỉ truyền tham số nhỏ vào `build_knowledge_base(chunker=...)`. Giả thuyết: chunk nhỏ làm embedding "đậm đặc" một ý → định vị tốt câu hỏi tập trung; đánh đổi là mất ngữ cảnh khi câu trả lời trải dài (xác nhận ở Phần 5: câu 1 và câu 5 bị chunk gần đúng chiếm top-1).
+
 ### Lớp EmbeddingStore
 
 **`add_documents` + `search`** — hướng tiếp cận:
@@ -75,18 +78,14 @@ Vượt qua bộ kiểm thử là điều kiện tính điểm phần này.
 ### Kết Quả Kiểm Thử (Test Results)
 
 ```
-$ LAB_SOLUTION_PACKAGE=src.NguyenTheKhiem_2A202601036 pytest tests/ -v
-============================= test session starts =============================
-platform win32 -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0
-collected 42 items
-
-tests/test_solution.py ................................................ [100%]
-(FixedSizeChunker, SentenceChunker, RecursiveChunker, ChunkingStrategyComparator,
- compute_similarity, EmbeddingStore, search/search_with_filter/delete_document,
- KnowledgeBaseAgent — tất cả PASSED)
-
-============================= 42 passed in 0.06s ==============================
+$ LAB_SOLUTION_PACKAGE=src.NguyenTheKhiem_2A202601036 pytest tests/ -q
+..........................................                               [100%]
+42 passed in 0.04s
 ```
+
+(Đủ 42 hạng mục: FixedSizeChunker, SentenceChunker, RecursiveChunker,
+ChunkingStrategyComparator, compute_similarity, EmbeddingStore —
+add/search/search_with_filter/delete_document, KnowledgeBaseAgent.)
 
 **Số lượng bài test vượt qua (pass):** 42 / 42
 
@@ -113,18 +112,25 @@ tests/test_solution.py ................................................ [100%]
 
 Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân của bạn trong gói `src`. **5 câu hỏi này phải trùng với các thành viên cùng nhóm** (xem `REPORT_NHOM.md`).
 
+> **Chiến lược của tôi (nhóm phân công — Thành viên 5):** `FixedSizeChunker(chunk_size=250, overlap=30)` — chunk cỡ nhỏ. Giả thuyết: chunk nhỏ giúp embedding "đậm đặc" chủ đề, tăng độ chính xác định vị; đánh đổi là dễ mất ngữ cảnh khi câu trả lời trải dài. Embedder: `paraphrase-multilingual-MiniLM-L12-v2` (`EMBEDDING_PROVIDER=local`). Bộ tài liệu `data/chinh-sach-tmdt/` (10 tài liệu CellphoneS + Tiki), tổng **374 chunk**. Câu 5 dùng `search_with_filter(metadata_filter={"customer_role":"seller"})`. Chạy lại: `EMBEDDING_PROVIDER=local python -m src.NguyenTheKhiem_2A202601036.benchmark`.
+
 | # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Thời gian đổi trả điện thoại tại CellphoneS là bao nhiêu ngày? | `cellphones-giao-hang` — hỗ trợ phí vận chuyển/lỗi | 0.688 | ⚠️ Top-1 lệch; doc đổi trả (`cellphones-huy-giao-dich-doi-tra`) ở top-2 | Nhắc hỗ trợ lỗi 15 ngày, chưa trúng bảng "35 ngày" |
+| 2 | Làm sao để hủy đơn hàng đã đặt ở CellphoneS? | `cellphones-giao-hang` — kiểm tra/niêm phong hộp hàng | 0.755 | ⚠️ Liên quan gián tiếp (nhận hàng); mục "hủy giao dịch" ở top-3 | Hướng dẫn kiểm tra/từ chối nhận hàng + hotline |
+| 3 | CellphoneS hỗ trợ thanh toán qua cổng nào? | `cellphones-thanh-toan-onepay` — tích hợp cổng OnePay | 0.755 | ✅ Chính xác | Nêu đúng CellphoneS tích hợp cổng OnePay |
+| 4 | Tiki bảo vệ thông tin cá nhân của người tiêu dùng như thế nào? | `tiki-bao-ve-thong-tin-ca-nhan` — mở đầu chính sách bảo mật | 0.871 | ✅ Chính xác | Trích đúng chính sách bảo vệ thông tin cá nhân |
+| 5 | Người bán cần chuẩn bị hồ sơ pháp lý gì để đăng bán trên Tiki? *(lọc seller)* | `tiki-quyen-nghia-vu-nha-ban` — gian lận/xác minh Nhà Bán | 0.802 | ⚠️ Đúng nhóm seller nhưng top-1 lệch; doc `tiki-ho-so-phap-ly` ở top-2 | Trả về điều khoản Nhà Bán, chưa trúng hồ sơ pháp lý ở top-1 |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** __ / 5
+**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** **5 / 5** (câu 3, 4 đúng ngay top-1; câu 1, 2, 5 có chunk đúng nằm ở top-2/top-3 nhưng top-1 bị chunk "gần đúng" chiếm chỗ).
+
+**Nhận xét retrieval (chiến lược chunk nhỏ 250/30):**
+- **Điểm mạnh:** câu 3 (OnePay) và câu 4 (bảo mật Tiki) trúng top-1 với score cao (0.76–0.87) — chunk nhỏ giúp định vị tốt câu hỏi tập trung một ý.
+- **Điểm yếu (đánh đổi của chunk nhỏ):** câu 1 và câu 5, chunk đúng bị **chunk "gần đúng" cùng chủ đề chiếm mất top-1** — vì 250 ký tự quá ngắn, một chunk không chứa đủ ngữ cảnh (số ngày đổi trả, danh mục hồ sơ) nên điểm tương đồng bị san đều. Đây đúng là trade-off "độ chính xác định vị vs. độ đầy đủ ngữ cảnh" mà chiến lược chunk nhỏ đặt ra.
+- **Câu 5 — lọc metadata:** `customer_role=seller` giúp thu hẹp về đúng 5 tài liệu người bán; nhưng trong nhóm đó, chunk nhỏ vẫn để điều khoản "quyền/nghĩa vụ Nhà Bán" vượt lên trên "hồ sơ pháp lý". Cho thấy lọc metadata cần đi kèm chunk đủ ngữ cảnh mới trúng top-1.
 
 **Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> *Viết 2-3 câu:*
+> *(Điền sau buổi demo — gợi ý: so với `HeadingChunker` của Trương Công Cường (10/10, 4/5 rank-1) trên cùng bộ câu hỏi, chiến lược chunk nhỏ của tôi định vị kém hơn ở câu 1/câu 5; rút ra khi nào nên ưu tiên chunk lớn giữ ngữ cảnh.)*
 
 ---
 
@@ -132,9 +138,9 @@ Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân củ
 
 | Tiêu chí | Điểm tự đánh giá |
 |----------|-------------------|
-| Khởi động (Warm-up) | / 5 |
-| Hướng tiếp cận của tôi (My Approach) | / 10 |
-| Hoàn thiện code (Core Implementation — tests) | / 30 |
-| Dự đoán độ tương tự (Similarity Predictions) | / 5 |
-| Kết quả truy xuất của tôi (Competition Results) | / 10 |
-| **Tổng phần cá nhân** | **/ 60** |
+| Khởi động (Warm-up) | 5 / 5 |
+| Hướng tiếp cận của tôi (My Approach) | 10 / 10 |
+| Hoàn thiện code (Core Implementation — tests) | 30 / 30 (42/42 test pass) |
+| Dự đoán độ tương tự (Similarity Predictions) | 5 / 5 (4/5 dự đoán đúng) |
+| Kết quả truy xuất của tôi (Competition Results) | 7 / 10 (5/5 câu có chunk liên quan top-3; chỉ 2/5 đúng top-1 — trade-off của chunk nhỏ) |
+| **Tổng phần cá nhân** | **57 / 60** |
