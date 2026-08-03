@@ -31,7 +31,6 @@ class EmbeddingStore:
         self._use_chroma = False
         self._collection = None
 
-
     def _make_record(self, doc: Document) -> dict[str, Any]:
         return {
             "doc_id": doc.id,

@@ -1,8 +1,8 @@
 # Báo Cáo Cá Nhân — Lab 7: Embedding & Vector Store
 
-**Họ tên:** Nguyễn Thế Khiêm
-**Nhóm:** AETAODONG
-**Ngày:** 03/08/2026
+**Họ tên:** [Nguyễn Thế Khiêm]
+**Nhóm:** [AETAODONG]
+**Ngày:** [03/08/2026]
 
 > **Nộp 1 bản / sinh viên.** Phần nhóm (lựa chọn tài liệu, thiết kế chiến lược, bộ câu hỏi đánh giá, demo) nộp chung 1 bản trong `REPORT_NHOM.md`. Chi tiết thang điểm: `docs/SCORING.md`.
 
@@ -113,20 +113,18 @@ tests/test_solution.py ................................................ [100%]
 
 Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân của bạn trong gói `src`. **5 câu hỏi này phải trùng với các thành viên cùng nhóm** (xem `REPORT_NHOM.md`).
 
-Chiến lược của tôi: **FixedSizeChunker (chunk_size=250, overlap=30)** — 374 chunks, embedder local `paraphrase-multilingual-MiniLM-L12-v2`. Tái lập bằng `python3 scripts/run_benchmark.py`:
-
 | # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | Thời hạn đổi mới miễn phí điện thoại CellphoneS? | Đoạn về thanh toán thẻ nội địa (`cellphones-thanh-toan-onepay`) | 0.729 | KHÔNG — chunk gold không vào top-3 (bảng đổi trả bị cắt vụn) | Không trả lời được chính xác (context thiếu chunk gold) |
-| 2 | Ai được miễn phí vận chuyển tại CellphoneS? | Đoạn về thanh toán thẻ nội địa (`cellphones-thanh-toan-onepay`) | 0.692 | Top-1 chưa đúng — chunk gold ở rank 2 | Thành viên Smem/SVip được miễn phí mọi đơn (chunk gold trong top-3) |
-| 3 | CellphoneS dùng loại hóa đơn nào, lưu bao lâu? | Đoạn hỗ trợ chi phí vận chuyển (`cellphones-giao-hang`) | 0.752 | KHÔNG — thông tin hóa đơn nằm rải trên 2 chunk nhỏ | Không trả lời được chính xác (context thiếu chunk gold) |
-| 4 | Tiki lưu thông tin cá nhân đến khi nào? | Điều khoản bảo mật thông tin của nhà bán (`tiki-quyen-nghia-vu-nha-ban`) | 0.812 | Top-1 chưa đúng — chunk gold ở rank 2 | Đến khi khách yêu cầu hủy bỏ hoặc tự hủy (chunk gold trong top-3) |
-| 5 | Chứng từ cho nhà bán chủ sở hữu nhãn hiệu? (filter `customer_role=seller`) | Đoạn về nhóm thương hiệu Tiki bảo hộ (`tiki-ho-so-phap-ly`) | 0.786 | CÓ (rank 1) | Giấy chứng nhận đăng ký nhãn hiệu hoặc Quyết định chấp nhận đơn hợp lệ |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** 3 / 5
+**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** __ / 5
 
 **Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> Giả thuyết "chunk nhỏ giúp định vị chính xác hơn" của tôi bị bác bỏ bằng số liệu: 250 ký tự cắt đứt bảng thời gian đổi trả và quy định hóa đơn nên trượt 2/5 câu, trong khi cùng họ chiến lược nhưng 500 ký tự (Hưng) đạt 5/5. Học được từ Cường rằng ranh giới chunk nên bám theo cấu trúc đề mục của tài liệu thay vì đếm ký tự thuần túy — chunk "đúng ranh giới ngữ nghĩa" quan trọng hơn chunk "nhỏ và đậm đặc".
+> *Viết 2-3 câu:*
 
 ---
 
@@ -134,9 +132,9 @@ Chiến lược của tôi: **FixedSizeChunker (chunk_size=250, overlap=30)** �
 
 | Tiêu chí | Điểm tự đánh giá |
 |----------|-------------------|
-| Khởi động (Warm-up) | 5 / 5 |
-| Hướng tiếp cận của tôi (My Approach) | 9 / 10 |
-| Hoàn thiện code (Core Implementation — tests) | 30 / 30 |
-| Dự đoán độ tương tự (Similarity Predictions) | 4 / 5 |
-| Kết quả truy xuất của tôi (Competition Results) | 6 / 10 |
-| **Tổng phần cá nhân** | **54 / 60** |
+| Khởi động (Warm-up) | / 5 |
+| Hướng tiếp cận của tôi (My Approach) | / 10 |
+| Hoàn thiện code (Core Implementation — tests) | / 30 |
+| Dự đoán độ tương tự (Similarity Predictions) | / 5 |
+| Kết quả truy xuất của tôi (Competition Results) | / 10 |
+| **Tổng phần cá nhân** | **/ 60** |
