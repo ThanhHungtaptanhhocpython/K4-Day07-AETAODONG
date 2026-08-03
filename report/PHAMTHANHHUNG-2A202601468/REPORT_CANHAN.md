@@ -1,8 +1,8 @@
 # Báo Cáo Cá Nhân — Lab 7: Embedding & Vector Store
 
-**Họ tên:** [PHẠM THANH HƯNG]
-**Nhóm:** [AETAODONG]
-**Ngày:** [03/08/2026]
+**Họ tên:** Phạm Thanh Hưng
+**Nhóm:** AETAODONG
+**Ngày:** 03/08/2026
 
 > **Nộp 1 bản / sinh viên.** Phần nhóm (lựa chọn tài liệu, thiết kế chiến lược, bộ câu hỏi đánh giá, demo) nộp chung 1 bản trong `REPORT_NHOM.md`. Chi tiết thang điểm: `docs/SCORING.md`.
 
@@ -89,16 +89,18 @@ collecting ... collected 42 items
 
 ## 4. Dự đoán độ tương tự (Similarity Predictions) — Cá nhân (5 điểm)
 
+Đo bằng `compute_similarity()` với embedder local `paraphrase-multilingual-MiniLM-L12-v2`:
+
 | Cặp | Câu A | Câu B | Dự đoán | Điểm thực tế | Đúng? |
 |------|-----------|-----------|---------|--------------|-------|
-| 1 | | | cao / thấp | | |
-| 2 | | | cao / thấp | | |
-| 3 | | | cao / thấp | | |
-| 4 | | | cao / thấp | | |
-| 5 | | | cao / thấp | | |
+| 1 | CellphoneS miễn phí vận chuyển cho thành viên SVip. | Thành viên SVip không phải trả phí giao hàng tại CellphoneS. | cao | 0.803 | Đúng |
+| 2 | Hóa đơn điện tử được lưu trữ mười năm. | Thời gian lưu hóa đơn VAT là 10 năm. | cao | 0.627 | Đúng |
+| 3 | Khách hàng có thể thanh toán bằng ví MoMo. | Sản phẩm Apple được bảo hành 12 tháng. | thấp | 0.108 | Đúng |
+| 4 | Đơn hàng giao nhanh trong 2 giờ tại nội thành. | Chính sách quyền riêng tư bảo vệ dữ liệu khách hàng. | thấp | 0.023 | Đúng |
+| 5 | Tiki thu thập thông tin cá nhân khi khách đăng ký tài khoản. | Khi tạo tài khoản, Tiki sẽ lưu dữ liệu cá nhân của bạn. | cao | 0.891 | Đúng |
 
 **Kết quả nào bất ngờ nhất? Điều này nói gì về cách embeddings biểu diễn ý nghĩa?**
-> *Viết 2-3 câu:*
+> Bất ngờ nhất là cặp 2 chỉ đạt 0.627 dù hai câu gần như đồng nghĩa — thấp hơn hẳn cặp 1 (0.803) và cặp 5 (0.891) cũng là paraphrase. Điểm khác biệt là "mười năm" (viết chữ) và "10 năm" (viết số): model biểu diễn hai dạng token này khá xa nhau. Điều này cho thấy embedding rất mạnh về chủ đề/ngữ cảnh nhưng nhạy cảm với cách biểu diễn con số — khi đặt câu hỏi truy xuất nên dùng đúng định dạng số liệu như trong tài liệu gốc
 
 ---
 
@@ -106,18 +108,20 @@ collecting ... collected 42 items
 
 Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân của bạn trong gói `src`. **5 câu hỏi này phải trùng với các thành viên cùng nhóm** (xem `REPORT_NHOM.md`).
 
+Chiến lược của tôi: **FixedSizeChunker (chunk_size=500, overlap=50)** — 184 chunks, embedder local `paraphrase-multilingual-MiniLM-L12-v2`. Tái lập bằng `python3 scripts/run_benchmark.py`:
+
 | # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Thời hạn đổi mới miễn phí điện thoại CellphoneS? | Đoạn về chế độ đổi trả trong vận chuyển (`cellphones-giao-hang`) | 0.732 | Top-1 gần đúng chủ đề — chunk gold ở rank 2 | Đổi mới miễn phí trong 30 ngày (chunk gold trong top-3) |
+| 2 | Ai được miễn phí vận chuyển tại CellphoneS? | Đoạn Hỏi-Đáp về niêm phong gói hàng khi giao (`cellphones-giao-hang`) | 0.706 | CÓ (rank 1 đúng tài liệu) | Thành viên Smem/SVip được miễn phí mọi đơn hàng |
+| 3 | CellphoneS dùng loại hóa đơn nào, lưu bao lâu? | Đoạn về chế độ đổi trả trong vận chuyển (`cellphones-giao-hang`) | 0.767 | Top-1 chưa đúng — chunk gold ở rank 2 | Hóa đơn VAT điện tử 100% hàng hóa, lưu trữ 10 năm (chunk gold trong top-3) |
+| 4 | Tiki lưu thông tin cá nhân đến khi nào? | Mục "4. Thời gian lưu trữ" (`tiki-bao-ve-thong-tin-ca-nhan`) | 0.818 | CÓ (rank 1 — score cao nhất benchmark của nhóm) | Đến khi khách hàng yêu cầu hủy bỏ hoặc tự hủy qua tài khoản |
+| 5 | Chứng từ cho nhà bán chủ sở hữu nhãn hiệu? (filter `customer_role=seller`) | Bảng hồ sơ pháp lý theo nhóm nhà bán (`tiki-ho-so-phap-ly`) | 0.780 | CÓ (rank 1) | Giấy chứng nhận đăng ký nhãn hiệu hoặc Quyết định chấp nhận đơn hợp lệ |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** __ / 5
+**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** 5 / 5
 
 **Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> *Viết 2-3 câu:*
+> Baseline FixedSize 500/50 của tôi đạt 5/5 hit — ngang chiến lược custom của Cường về tỉ lệ hit, nhưng thua về độ chính xác top-1 (2/5 rank-1 so với 4/5). Từ kết quả của Khiêm (FixedSize 250 chỉ đạt 3/5), tôi rút ra rằng với cùng họ chiến lược fixed-size, kích thước chunk mới là biến số quyết định: 500 ký tự đủ ôm trọn một mục chính sách, còn 250 thì cắt đứt ngữ cảnh
 
 ---
 
@@ -125,9 +129,9 @@ Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân củ
 
 | Tiêu chí | Điểm tự đánh giá |
 |----------|-------------------|
-| Khởi động (Warm-up) | / 5 |
-| Hướng tiếp cận của tôi (My Approach) | / 10 |
-| Hoàn thiện code (Core Implementation — tests) | / 30 |
-| Dự đoán độ tương tự (Similarity Predictions) | / 5 |
-| Kết quả truy xuất của tôi (Competition Results) | / 10 |
-| **Tổng phần cá nhân** | **/ 60** |
+| Khởi động (Warm-up) | 5 / 5 |
+| Hướng tiếp cận của tôi (My Approach) | 9 / 10 |
+| Hoàn thiện code (Core Implementation — tests) | 30 / 30 |
+| Dự đoán độ tương tự (Similarity Predictions) | 5 / 5 |
+| Kết quả truy xuất của tôi (Competition Results) | 9 / 10 |
+| **Tổng phần cá nhân** | **58 / 60** |
