@@ -138,7 +138,7 @@ Kết quả 5 câu hỏi benchmark (hit = chunk của tài liệu chứa gold an
 | Khiêm | FixedSize 250/30 | 6 (3/5 hit) | Định vị tốt câu hỏi tập trung 1 ý (câu 5) | Chunk quá nhỏ mất ngữ cảnh: trượt câu 1 và câu 3; số chunk gấp đôi (374) |
 
 **Chiến lược nào tốt nhất cho chủ đề này? Tại sao?**
-> HeadingChunker (chia theo đề mục) tốt nhất: 5/5 hit và 4/5 câu đạt rank-1, với số chunk ít nhất (135 so với 184–374). Văn bản chính sách được soạn theo điều khoản có đánh số, nên ranh giới đề mục trùng với ranh giới ngữ nghĩa — chunk chứa trọn "điều kiện + ngoại lệ" của một điều khoản, giúp embedding phân biệt rõ giữa các chủ đề. Ngược lại, chunk quá nhỏ (250) cắt đứt bảng biểu và điều khoản, mất 2/5 câu.
+> HeadingChunker (chia theo đề mục) tốt nhất: 5/5 hit và 4/5 câu đạt rank-1, với số chunk ít nhất (135 so với 145–374). Văn bản chính sách được soạn theo điều khoản có đánh số, nên ranh giới đề mục trùng với ranh giới ngữ nghĩa — chunk chứa trọn "điều kiện + ngoại lệ" của một điều khoản, giúp embedding phân biệt rõ giữa các chủ đề. Ngược lại, chunk quá nhỏ (250) cắt đứt bảng biểu và điều khoản, mất 2/5 câu.
 
 ---
 
@@ -160,7 +160,7 @@ Kết quả 5 câu hỏi benchmark (hit = chunk của tài liệu chứa gold an
 
 | # | Câu hỏi | Chiến lược tốt nhất cho câu này | Có chunk liên quan trong top-3? | Ghi chú |
 |---|---------|-------------------------------|-------------------------------|---------|
-| 1 | Thời hạn đổi mới CellphoneS | Heading (rank 1, score 0.709) | CÓ (4/5 chiến lược) | Sentence và FixedSize-250 trượt do bảng bị cắt |
+| 1 | Thời hạn đổi mới CellphoneS | Heading (rank 1, score 0.709) | CÓ (3/5 chiến lược) | Sentence và FixedSize-250 trượt do bảng bị cắt |
 | 2 | Miễn phí vận chuyển | FixedSize-500 / Sentence / Recursive (rank 1) | CÓ (5/5 chiến lược) | Heading chỉ đạt rank 3 — mục phí vận chuyển bị gộp cùng mục khác |
 | 3 | Loại hóa đơn & thời gian lưu | Heading / Sentence (rank 1, 0.742) | CÓ (4/5) | FixedSize-250 trượt — thông tin nằm rải 2 chunk |
 | 4 | Thời gian lưu thông tin cá nhân | FixedSize-500 (rank 1, 0.818 — score cao nhất benchmark) | CÓ (5/5) | Chunk chứa nguyên mục "4. Thời gian lưu trữ" |

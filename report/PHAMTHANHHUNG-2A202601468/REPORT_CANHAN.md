@@ -121,7 +121,7 @@ Chiến lược của tôi: **FixedSizeChunker (chunk_size=500, overlap=50)** �
 **Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** 5 / 5
 
 **Điều hay nhất tôi học được từ thành viên khác / nhóm khác (qua demo):**
-> Baseline FixedSize 500/50 của tôi đạt 5/5 hit — ngang chiến lược custom của Cường về tỉ lệ hit, nhưng thua về độ chính xác top-1 (2/5 rank-1 so với 4/5). Từ kết quả của Khiêm (FixedSize 250 chỉ đạt 3/5), tôi rút ra rằng với cùng họ chiến lược fixed-size, kích thước chunk mới là biến số quyết định: 500 ký tự đủ ôm trọn một mục chính sách, còn 250 thì cắt đứt ngữ cảnh
+> Baseline FixedSize 500/50 của tôi đạt 5/5 hit — ngang chiến lược custom của Cường về tỉ lệ hit, nhưng thua về độ chính xác top-1 (3/5 rank-1 so với 4/5). Từ kết quả của Khiêm (FixedSize 250 chỉ đạt 3/5), tôi rút ra rằng với cùng họ chiến lược fixed-size, kích thước chunk mới là biến số quyết định: 500 ký tự đủ ôm trọn một mục chính sách, còn 250 thì cắt đứt ngữ cảnh
 
 ---
 
