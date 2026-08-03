@@ -1,8 +1,8 @@
 # Báo Cáo Cá Nhân — Lab 7: Embedding & Vector Store
 
-**Họ tên:** [Nguyễn Thế Khiêm]
-**Nhóm:** [AETAODONG]
-**Ngày:** [03/08/2026]
+**Họ tên:** Nguyễn Thế Khiêm
+**Nhóm:** AETAODONG
+**Ngày:** 03/08/2026
 
 > **Nộp 1 bản / sinh viên.** Phần nhóm (lựa chọn tài liệu, thiết kế chiến lược, bộ câu hỏi đánh giá, demo) nộp chung 1 bản trong `REPORT_NHOM.md`. Chi tiết thang điểm: `docs/SCORING.md`.
 

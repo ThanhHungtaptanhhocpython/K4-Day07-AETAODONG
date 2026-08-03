@@ -2,6 +2,18 @@
 
 > Bản K4 của Lab 07. Hướng dẫn Codelabs được phát riêng trên lớp/LMS (không kèm trong repo); yêu cầu Giai đoạn 2 riêng xem [K4_VARIANT.md](K4_VARIANT.md).
 
+## Nhóm AETAODONG
+
+| Thành viên | MSSV | Báo cáo cá nhân |
+|---|---|---|
+| Trương Công Cường | 2A202601584 | [`report/TRUONGCONGCUONG-2A202601584/`](report/TRUONGCONGCUONG-2A202601584/REPORT_CANHAN.md) |
+| Phạm Thanh Hưng | 2A202601468 | [`report/PHAMTHANHHUNG-2A202601468/`](report/PHAMTHANHHUNG-2A202601468/REPORT_CANHAN.md) |
+| Võ Quốc Huy | 2A202601110 | [`report/VOQUOCHUY-2A202601110/`](report/VOQUOCHUY-2A202601110/REPORT_CANHAN.md) |
+| Đỗ Đức Tiến | 2A202601130 | [`report/DODUCTIEN-2A202601130/`](report/DODUCTIEN-2A202601130/REPORT_CANHAN.md) |
+| Nguyễn Thế Khiêm | 2A202601036 | [`report/NguyenTheKhiem_2A202601036/`](report/NguyenTheKhiem_2A202601036/REPORT_CANHAN.md) |
+
+Báo cáo nhóm: [`report/REPORT_NHOM.md`](report/REPORT_NHOM.md)
+
 ---
 
 ## Mục Tiêu
